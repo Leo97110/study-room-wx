@@ -1,0 +1,23 @@
+<view class="page">
+  <text class="room-tag">{{roomName}}</text>
+  <text class="subtle">{{phaseSub}}</text>
+
+  <view class="time-ring">
+    <text class="time">{{timeStr}}</text>
+    <text class="phase-label">{{phaseLabel}}</text>
+  </view>
+
+  <view class="bar-wrap">
+    <view class="bar-bg">
+      <view class="bar-fill {{isBreak ? 'break' : ''}}" style="width: {{progressPct}}%;" />
+    </view>
+  </view>
+
+  <view class="main-btn {{isBreak ? 'break' : ''}}" bindtap="onToggle">
+    <text class="main-btn-text">{{running ? '暂停' : '开始'}}</text>
+  </view>
+
+  <view wx:if="{{isBreak}}" class="skip" bindtap="onSkipBreak">跳过休息</view>
+
+  <text class="hint">每完成 4 次专注进入长休息 · 今日已完成 {{pomodorosToday}} 个番茄</text>
+</view>

@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/seats/seats",
+    "pages/focus/focus",
+    "pages/me/me"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F5F7FA",
+    "navigationBarTitleText": "自习室",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7FA"
+  },
+  "tabBar": {
+    "color": "#9CA3AF",
+    "selectedColor": "#4A90E2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "自习",
+        "iconPath": "images/tab-study.png",
+        "selectedIconPath": "images/tab-study-active.png"
+      },
+      {
+        "pagePath": "pages/focus/focus",
+        "text": "专注",
+        "iconPath": "images/tab-focus.png",
+        "selectedIconPath": "images/tab-focus-active.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

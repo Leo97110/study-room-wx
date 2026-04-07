@@ -1,0 +1,111 @@
+<wxs module="u">
+var barPct = function(c, cap) {
+  if (!cap) return 0;
+  var p = (c * 100) / cap;
+  return p > 100 ? 100 : Math.round(p);
+};
+module.exports.barPct = barPct;
+</wxs>
+<view class="page">
+  <view class="header-row">
+    <view class="header-text">
+      <text class="kicker">{{nickname}}，今天也要专注呀</text>
+      <text class="title">自习室</text>
+    </view>
+    <view class="icon-btn" bindtap="onSwitchTabMe">我的</view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-pill">
+      <text class="stat-num">{{rooms.length}}</text>
+      <text class="stat-label">间自习室</text>
+    </view>
+    <view class="stat-pill">
+      <text class="stat-num">{{totalSeats}}</text>
+      <text class="stat-label">总座位</text>
+    </view>
+  </view>
+
+  <view class="search-wrap">
+    <input
+      class="search-input"
+      placeholder="搜索房间名称"
+      placeholder-class="ph"
+      value="{{query}}"
+      bindinput="onQueryInput"
+    />
+    <text wx:if="{{query}}" class="clear" bindtap="onClearQuery">清除</text>
+  </view>
+
+  <view wx:if="{{initialLoad && rooms.length === 0}}" class="loading-box">
+    <text class="loading-text">正在同步自习室…</text>
+  </view>
+
+  <block wx:else>
+    <view class="{{lastSyncOk ? 'sync-banner sync-ok' : 'sync-banner sync-bad'}}">
+      <text class="sync-text {{lastSyncOk ? 'text-ok' : 'text-bad'}}">{{lastSyncOk ? '已连接服务端，数据实时同步' : '未连接服务端 · 显示本地缓存'}}</text>
+    </view>
+    <text class="section-label">我的房间</text>
+
+    <view wx:if="{{filtered.length === 0}}" class="empty-box">
+      <text class="empty-title">{{queryTrim ? '没有匹配的房间' : '还没有自习室'}}</text>
+      <text class="empty-sub">{{emptySub}}</text>
+    </view>
+
+    <view
+      wx:for="{{filtered}}"
+      wx:key="id"
+      class="room-card"
+      bindtap="onOpenRoom"
+      bindlongpress="onRoomLongPress"
+      data-id="{{item.id}}"
+    >
+      <view class="room-top">
+        <text class="room-name">{{item.name}}</text>
+        <text class="room-tag {{item.currentCount >= item.capacity ? 'full' : ''}}">
+          {{item.currentCount}}/{{item.capacity}}{{item.currentCount >= item.capacity ? ' 已满' : ''}}
+        </text>
+      </view>
+      <view class="room-bar">
+        <view class="room-bar-fill" style="width: {{u.barPct(item.currentCount, item.capacity)}}%;" />
+      </view>
+    </view>
+  </block>
+
+  <view class="fab" bindtap="onOpenCreate">
+    <text class="fab-plus">+</text>
+  </view>
+
+  <view wx:if="{{createOpen}}" class="modal-backdrop" bindtap="onCloseCreate">
+    <view class="modal-card" catchtap="noop">
+      <text class="modal-title">新建自习室</text>
+      <input class="modal-input" placeholder="例如：图书馆三楼 East" value="{{draftName}}" bindinput="onDraftName" />
+      <view class="modal-actions">
+        <view class="btn-ghost" bindtap="onCloseCreate">取消</view>
+        <view class="btn-primary" bindtap="onSubmitCreate">创建</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{renameOpen}}" class="modal-backdrop" bindtap="onCloseRename">
+    <view class="modal-card" catchtap="noop">
+      <text class="modal-title">重命名</text>
+      <input class="modal-input" placeholder="房间名称" value="{{renameName}}" bindinput="onRenameName" />
+      <view class="modal-actions">
+        <view class="btn-ghost" bindtap="onCloseRename">取消</view>
+        <view class="btn-primary" bindtap="onSubmitRename">保存</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!onboardingDone}}" class="onboard-backdrop">
+    <view class="onboard-card">
+      <text class="onboard-title">{{onboardSteps[onboardIndex].title}}</text>
+      <text class="onboard-desc">{{onboardSteps[onboardIndex].desc}}</text>
+      <view class="onboard-dots">
+        <view wx:for="{{onboardSteps}}" wx:key="title" wx:for-index="oidx" class="dot {{oidx === onboardIndex ? 'active' : ''}}" />
+      </view>
+      <view class="btn-primary full onboard-btn" bindtap="onOnboardNext">{{onboardIndex < onboardSteps.length - 1 ? '下一步' : '开始使用'}}</view>
+    </view>
+  </view>
+</view>

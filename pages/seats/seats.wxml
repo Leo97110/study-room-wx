@@ -1,0 +1,46 @@
+<!-- 单根节点，避免 wx:if / wx:else 双根在部分基础库下与渲染流水不一致 -->
+<view class="seats-root">
+<view class="page" wx:if="{{room}}">
+  <view class="subbar">
+    <text class="subbar-text">在线 {{room.currentCount}} / {{room.capacity}}{{fullHint}}</text>
+  </view>
+  <view class="toolbar">
+    <view class="tool-btn" bindtap="onOpenFocus">番茄钟</view>
+    <button class="tool-btn share" open-type="share">分享给好友</button>
+  </view>
+
+  <view wx:if="{{hasMine}}" class="chip-banner">
+    <text class="chip-text">你已入座，点击自己的格子可暂离 / 回座 / 离座</text>
+  </view>
+
+  <view class="panel">
+    <text class="hint">空位轻点入座 · 自己的座位再点可暂离/回座/离座</text>
+    <view class="grid">
+      <view class="row" wx:for="{{grid}}" wx:key="ri" wx:for-index="ri" wx:for-item="rowSeats">
+        <view
+          wx:for="{{rowSeats}}"
+          wx:key="id"
+          wx:for-item="seat"
+          class="cell {{seat.status}} {{seat.isMine ? 'mine' : ''}} {{seat.isMineAway ? 'mine-away' : ''}}"
+          style="width: {{cellSize}}px; height: {{cellSize}}px;"
+          bindtap="onSeatTap"
+          data-seat-id="{{seat.id}}"
+        >
+          <text wx:if="{{seat.isMine}}" class="mine-badge">{{seat.isMineAway ? '暂' : '我'}}</text>
+          <text class="seat-label {{seat.status === 'empty' ? 'empty' : ''}}">{{seat.row + 1}}-{{seat.col + 1}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="legend">
+    <view class="legend-item"><view class="swatch empty" /><text>空位</text></view>
+    <view class="legend-item"><view class="swatch occupied" /><text>已占</text></view>
+    <view class="legend-item"><view class="swatch away" /><text>暂离</text></view>
+  </view>
+</view>
+
+<view wx:else class="empty-page">
+  <text>找不到该房间 · 请返回列表同步</text>
+</view>
+</view>

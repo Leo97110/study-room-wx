@@ -1,0 +1,48 @@
+<!-- 不使用 enhanced：部分开发者工具版本下会触发渲染层 Framework inner error（FLOW_DESTROY_PAGE 等） -->
+<scroll-view scroll-y class="scroll" show-scrollbar="{{false}}">
+  <view class="section">账号</view>
+  <view class="card">
+    <text class="label">昵称（在首页问候你）</text>
+    <input class="input" value="{{nickname}}" bindinput="onNickname" placeholder="怎么称呼你" />
+  </view>
+
+  <view class="section">服务端</view>
+  <view class="card">
+    <text class="label">API 地址（与 StudyRoomApp、server 同级的 study-room-wx/app.ts → globalData.apiBase）</text>
+    <text class="mono">{{apiBase}}</text>
+    <text class="label mt">连接状态</text>
+    <text class="{{apiOk ? 'ok' : 'bad'}}">{{apiOk ? '在线' : '离线'}}</text>
+    <text class="label mt">设备 ID（认领座位用）</text>
+    <text class="mono small">{{deviceId || '生成中…'}}</text>
+  </view>
+
+  <view class="section">番茄钟</view>
+  <view class="card">
+    <text class="label">专注时长</text>
+    <view class="chips">
+      <view
+        wx:for="{{workPresets}}"
+        wx:key="*this"
+        class="chip {{workMinutes === item ? 'active' : ''}}"
+        bindtap="onPresetWork"
+        data-m="{{item}}"
+      >{{item}} 分</view>
+    </view>
+    <text class="label">短休息（分钟）</text>
+    <input class="input" type="number" value="{{shortBreakStr}}" bindinput="onShortBreak" />
+    <text class="label">长休息（分钟）</text>
+    <input class="input" type="number" value="{{longBreakStr}}" bindinput="onLongBreak" />
+  </view>
+
+  <view class="section">今日数据</view>
+  <view class="card">
+    <text class="stat-big">{{pomodorosToday}}</text>
+    <text class="stat-sub">个番茄 · 本机计数</text>
+    <text wx:if="{{serverPomo != null}}" class="stat-sub mt">服务端今日累计 {{serverPomo}} 个</text>
+  </view>
+
+  <view class="section">其他</view>
+  <view class="row-btn" bindtap="onResetGuide">重新查看新手引导</view>
+
+  <text class="footer">StudyRoomApp 小程序</text>
+</scroll-view>

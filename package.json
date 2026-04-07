@@ -1,0 +1,14 @@
+{
+  "name": "study-room-wx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyRoom 微信小程序",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "compile": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.1.2",
+    "typescript": "^6.0.2"
+  }
+}

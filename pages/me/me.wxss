@@ -1,0 +1,120 @@
+.scroll {
+  height: 100vh;
+  background: #f5f7fa;
+  padding: 24rpx 32rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.section {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 700;
+  margin-top: 32rpx;
+  margin-bottom: 16rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.06);
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #6b7280;
+  margin-bottom: 16rpx;
+}
+
+.label.mt {
+  margin-top: 24rpx;
+}
+
+.input {
+  border: 1px solid #e5e7eb;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  margin-bottom: 24rpx;
+}
+
+.mono {
+  font-size: 26rpx;
+  color: #4b5563;
+  word-break: break-all;
+}
+
+.mono.small {
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.ok {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #166534;
+}
+
+.bad {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.chip {
+  padding: 16rpx 28rpx;
+  border-radius: 24rpx;
+  border: 1px solid #e5e7eb;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.chip.active {
+  background: #e8f2fc;
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.stat-big {
+  font-size: 80rpx;
+  font-weight: 800;
+  color: #4a90e2;
+}
+
+.stat-sub {
+  display: block;
+  font-size: 26rpx;
+  color: #9ca3af;
+  margin-top: 8rpx;
+}
+
+.stat-sub.mt {
+  margin-top: 16rpx;
+}
+
+.row-btn {
+  padding: 28rpx 32rpx;
+  background: #fff;
+  border-radius: 32rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4a90e2;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.06);
+}
+
+.footer {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: #9ca3af;
+  margin-top: 48rpx;
+}

@@ -1,0 +1,7 @@
+/** 全局样式变量（小程序无 CSS 变量兜底，各页可复用 class） */
+page {
+  background-color: #f5f7fa;
+  color: #1a1a1a;
+  font-size: 15px;
+  box-sizing: border-box;
+}
